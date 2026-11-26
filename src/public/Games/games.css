@@ -1,3 +1,12 @@
+/* Fonte do EspaCat: coloca o ficheiro em Games/fonts/ChoretFudyngBubble.ttf */
+@font-face {
+    font-family: 'Choret Fudyng Bubble';
+    src: local('Choret Fudyng Bubble'),
+         url('fonts/ChoretFudyngBubble.ttf') format('truetype'),
+         url('fonts/ChoretFudyngBubble.otf') format('opentype');
+    font-display: swap;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -5,6 +14,7 @@ body {
     font-family: 'Cinzel', serif;
     color: #d8dde6;
     background: #05070b;
+    overflow-x: hidden;
 }
 
 .divisor { color: #8fa3bf; letter-spacing: 10px; }
@@ -46,17 +56,28 @@ body {
     50% { transform: translateY(12px); }
 }
 
-/* ---------- Seções dos jogos ---------- */
-.jogo {
+/* ---------- Estrutura base das secções ---------- */
+.jogo { position: relative; }
+
+.fundo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.conteudo {
+    position: relative;
+    z-index: 2;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 100px 30px;
+    padding: 110px 30px;
     display: flex;
     align-items: center;
     gap: 70px;
 }
 
-.jogo.direita { flex-direction: row-reverse; }
+.conteudo.direita { flex-direction: row-reverse; }
 
 .moldura {
     position: relative;
@@ -119,6 +140,437 @@ body {
     color: #b6bfcc;
 }
 
+/* o jogo seguinte ganha espaço no topo para a transição não tapar o conteúdo */
+.jogo + .jogo .conteudo { padding-top: 220px; }
+
+/* Transições ficam penduradas por cima do jogo seguinte */
+.transicao {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 100%;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* =====================================================
+   ESPACAT : trattoria aconchegante, laranja e vermelho
+   ===================================================== */
+.tema-espacat .fundo {
+    background: linear-gradient(165deg, #ffc233 0%, #ff8a24 45%, #f0591c 100%);
+}
+
+/* toalha de mesa xadrez + sombra de entrada vinda do hero */
+.tema-espacat .toalha {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg,  rgba(190, 25, 25, .20) 0 46px, transparent 46px 92px),
+        repeating-linear-gradient(90deg, rgba(190, 25, 25, .20) 0 46px, transparent 46px 92px),
+        radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(120, 30, 0, .45) 100%);
+}
+
+.pata { position: absolute; fill: rgba(43, 20, 8, .32); }
+
+/* toldo listrado da barraquinha, a pender do topo */
+.toldo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1;
+    filter: drop-shadow(0 8px 6px rgba(60, 15, 0, .45));
+}
+.deco {
+    position: absolute;
+    filter: drop-shadow(0 5px 0 rgba(43, 20, 8, .3));
+    animation: saltitar 4.5s ease-in-out infinite alternate;
+}
+.deco:nth-of-type(even) { animation-delay: -2s; }
+@keyframes saltitar {
+    from { translate: 0 0; }
+    to   { translate: 0 -8px; }
+}
+
+.novelo { position: absolute; animation: rolar 9s ease-in-out infinite alternate; }
+.novelo.n1 { width: 92px; left: 42%; top: 10%; }
+.novelo.n2 { width: 70px; right: 3%; bottom: 8%; animation-delay: -4s; }
+
+@keyframes rolar {
+    from { transform: rotate(-14deg) translateY(0); }
+    to   { transform: rotate(16deg) translateY(-14px); }
+}
+
+.vapor {
+    position: absolute;
+    width: 14px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(transparent, rgba(255, 255, 255, .55), transparent);
+    filter: blur(6px);
+    animation: subir 5s ease-in infinite;
+}
+
+@keyframes subir {
+    0%   { transform: translateY(40px) scaleX(1); opacity: 0; }
+    30%  { opacity: .8; }
+    100% { transform: translateY(-60px) scaleX(2.2); opacity: 0; }
+}
+
+.tema-espacat .moldura {
+    background: #fff3d6;
+    border: 6px solid #d62828;
+    border-radius: 14px;
+    box-shadow: 0 0 0 5px #fff3d6, 0 0 0 10px #d62828, 0 22px 40px rgba(60, 15, 0, .55);
+    transform: rotate(-1.5deg);
+    transition: transform .4s;
+}
+.tema-espacat .moldura:hover { transform: rotate(1deg) scale(1.03); }
+.tema-espacat .moldura img { filter: none; }
+.tema-espacat .reserva { color: #d62828; font-family: 'Fredoka', sans-serif; }
+
+.tema-espacat .genero {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #ffd166;
+    background: #2b1408;
+    padding: 6px 16px;
+    border-radius: 999px;
+}
+
+.tema-espacat .texto h2 {
+    font-family: 'Choret Fudyng Bubble', 'Chewy', 'Fredoka', cursive;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    color: #fff3d6;
+    -webkit-text-stroke: 8px #2b1408;
+    paint-order: stroke fill;
+    text-shadow: 0 6px 0 #2b1408, 0 10px 18px rgba(60, 15, 0, .5);
+    margin: 18px 0 8px;
+}
+
+.tema-espacat .divisor { letter-spacing: 12px; font-size: 1.2rem; margin-bottom: 18px; }
+
+.tema-espacat .texto p {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4a2410;
+    background: #fff3d6;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: 3px dashed #d62828;
+    box-shadow: 0 8px 0 rgba(43, 20, 8, .35);
+}
+
+/* transição: espaguete com molho a escorrer */
+.massa { height: 200px; margin-top: -24px; }
+
+.fio-sombra, .fio {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: balanco 4s ease-in-out infinite alternate;
+}
+.fio-sombra { stroke: #b78a2c; stroke-width: 9px; }
+.fio        { stroke: #f6d377; stroke-width: 5px; }
+.molho      { fill: #c1121f; }
+
+@keyframes balanco {
+    from { transform: rotate(-2.5deg); }
+    to   { transform: rotate(2.5deg); }
+}
+
+/* =====================================================
+   SOULS PONG : metade ouro (anjos) / metade carne
+   ===================================================== */
+.tema-soulpong .fundo { background: #2a0206; }
+
+.carne {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(100deg, rgba(0, 0, 0, .22) 0 3px, transparent 3px 11px),
+        radial-gradient(circle at 78% 40%, #b5121f 0%, #7a0c14 45%, #2a0206 100%);
+    animation: pulsar 3.2s ease-in-out infinite;
+}
+.veias { position: absolute; inset: 0; width: 100%; height: 100%; }
+.veia-escura path { fill: none; stroke: #36030a; stroke-width: 5; stroke-linecap: round; opacity: .8; vector-effect: non-scaling-stroke; }
+.veia-luz path    { fill: none; stroke: #ff5560; stroke-width: 1.5; stroke-linecap: round; opacity: .35; vector-effect: non-scaling-stroke; }
+
+@keyframes pulsar {
+    0%, 100% { filter: brightness(1); }
+    12%      { filter: brightness(1.18); }
+    24%      { filter: brightness(1); }
+    36%      { filter: brightness(1.12); }
+}
+
+.costura {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(6px 0 14px rgba(255, 214, 102, .65));
+}
+
+.ouro {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 18% 18%, #fff4b8 0%, #ecc04a 38%, #c8982c 100%);
+    clip-path: polygon(0 0, 51% 0, 47% 9%, 53% 19%, 46% 31%, 52% 42%, 47% 54%, 54% 66%, 48% 77%, 53% 88%, 49% 100%, 0 100%);
+    overflow: hidden;
+}
+
+/* raios de luz divina */
+.ouro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 0deg at 16% 12%, rgba(255, 255, 255, .20) 0 5deg, transparent 5deg 15deg);
+    animation: brilho 6s ease-in-out infinite alternate;
+}
+@keyframes brilho { from { opacity: .45; } to { opacity: 1; } }
+
+.halo { position: absolute; left: 5%; top: 5%; width: 300px; opacity: .9; filter: drop-shadow(0 0 10px #fff6c4); }
+
+.asa {
+    position: absolute;
+    left: -6%;
+    bottom: -3%;
+    width: 42%;
+    fill: rgba(255, 255, 255, .22);
+    stroke: rgba(140, 92, 16, .38);
+    stroke-width: 1.6;
+}
+
+.pena {
+    position: absolute;
+    top: -90px;
+    width: 18px;
+    border-radius: 50% 50% 50% 50% / 85% 85% 15% 15%;
+    background: linear-gradient(90deg, #fffbe3, #f5d77c);
+    opacity: .8;
+    animation: cairPena linear infinite;
+}
+.pena::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: -12%;
+    width: 1px;
+    background: #b8860b;
+}
+
+@keyframes cairPena {
+    0%   { transform: translate(0, 0) rotate(-20deg); }
+    50%  { transform: translate(40px, 55vh) rotate(25deg); }
+    100% { transform: translate(-10px, 110vh) rotate(-30deg); }
+}
+
+.tema-soulpong .moldura {
+    background: #2a0206;
+    border: 7px solid;
+    border-image: linear-gradient(90deg, #f6d56a 50%, #ff2a3a 50%) 1;
+    box-shadow: -12px 0 40px rgba(255, 214, 102, .35), 12px 0 40px rgba(255, 30, 50, .35);
+}
+.tema-soulpong .moldura img { filter: none; }
+.tema-soulpong .reserva { color: #f6d56a; }
+
+.tema-soulpong .genero { color: #5a3a06; font-weight: 700; }
+
+.tema-soulpong .texto h2 {
+    position: relative;
+    color: #3a2203;
+    margin-top: 34px;
+    text-shadow: 0 1px 0 #fff6c4, 0 0 22px rgba(255, 246, 196, .9);
+}
+/* auréola em cima do título */
+.tema-soulpong .texto h2::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: -26px;
+    width: 120px;
+    height: 20px;
+    border: 3px solid #fff6c4;
+    border-radius: 50%;
+    box-shadow: 0 0 14px #fff6c4, inset 0 0 8px rgba(255, 246, 196, .6);
+}
+
+.tema-soulpong .divisor { color: #7a1d12; letter-spacing: 12px; }
+.tema-soulpong .texto p { color: #3a2203; font-weight: 500; }
+
+/* quadra de pong: rede no meio, raquetes e bola a ricochetear */
+.rede, .raquete, .bola { position: absolute; z-index: 2; }
+.rede {
+    left: calc(50% - 3px);
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: repeating-linear-gradient(180deg, #fff6c4 0 22px, transparent 22px 40px);
+    filter: drop-shadow(0 0 8px #fff6c4);
+    opacity: .75;
+}
+.raquete { width: 14px; height: 120px; border-radius: 7px; animation: guarda 4.6s ease-in-out infinite alternate; }
+.raquete.ouro-r   { left: 3%;  top: 22%; background: linear-gradient(90deg, #fff6c4, #c8982c); box-shadow: 0 0 22px #fff6c4; }
+.raquete.sangue-r { right: 3%; top: 48%; background: linear-gradient(90deg, #ff6b75, #6a0a14); box-shadow: 0 0 22px #ff2a3a; animation-delay: -2.3s; }
+@keyframes guarda { from { translate: 0 -40px; } to { translate: 0 150px; } }
+.bola {
+    left: 6%;
+    top: 30%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 18px 6px rgba(255, 255, 255, .8), 0 0 40px 14px rgba(255, 190, 90, .5);
+    animation: vaiVem 5.2s linear infinite alternate, quica 1.7s ease-in-out infinite alternate;
+}
+@keyframes vaiVem { from { left: 6%; } to { left: 93%; } }
+@keyframes quica { from { top: 14%; } to { top: 78%; } }
+
+.costelas { position: absolute; right: 2%; bottom: 3%; width: 230px; opacity: .2; stroke-width: 6; }
+.coracao  { position: absolute; right: 1.5%; top: 24%; width: 72px; animation: latir 1.4s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(255, 40, 60, .7)); }
+@keyframes latir {
+    0%, 100% { transform: scale(1); }
+    14%      { transform: scale(1.14); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.09); }
+}
+
+/* transição: ouro e sangue a escorrer */
+.gotejar { height: 140px; margin-top: -22px; }
+.gota { animation: pingar 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top; }
+@keyframes pingar {
+    from { transform: scaleY(.88); }
+    to   { transform: scaleY(1.08); }
+}
+
+/* =====================================================
+   YOMI'S HUNGER : noite de sakura e samurais
+   ===================================================== */
+/* Imagem real do Yomi's Hunger + sombras cinematográficas */
+.tema-yomishunger .fundo {
+    background-image:
+        linear-gradient(180deg, rgba(5, 6, 24, .24) 0%, rgba(12, 5, 27, .38) 58%, rgba(28, 5, 24, .62) 100%),
+        radial-gradient(ellipse at 68% 42%, rgba(168, 70, 120, .12), transparent 62%),
+        url('img/yomi-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Vinheta suave por cima da imagem; as pétalas continuam acima dela */
+.tema-yomishunger .fundo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, transparent 34%, rgba(5, 4, 18, .34) 100%),
+        linear-gradient(90deg, rgba(5, 5, 20, .22), transparent 24%, transparent 76%, rgba(5, 5, 20, .22));
+}
+
+/* Esconde os elementos do cenário antigo, mantendo as pétalas animadas */
+.tema-yomishunger .lua,
+.tema-yomishunger .kanji,
+.tema-yomishunger .lamina,
+.tema-yomishunger .galho,
+.tema-yomishunger .montanhas,
+.tema-yomishunger .torii,
+.tema-yomishunger .samurai,
+.tema-yomishunger .bambu,
+.tema-yomishunger .lanterna {
+    display: none !important;
+}
+
+.tema-yomishunger .conteudo { padding-bottom: 230px; }
+
+.petala {
+    position: absolute;
+    top: -30px;
+    z-index: 4;
+    border-radius: 150% 0 150% 0;
+    background: linear-gradient(135deg, #ffd0de, #ff8fb1);
+    opacity: .9;
+    animation: cairPetala linear infinite;
+}
+@keyframes cairPetala {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(70px, 50vh) rotate(260deg); }
+    100% { transform: translate(-30px, 105vh) rotate(540deg); }
+}
+
+.tema-yomishunger .moldura {
+    background: #0a0a12;
+    border: 9px solid #0a0a12;
+    box-shadow: 0 0 0 2px #b8923a, 0 0 0 12px #6e0f1a, 0 0 0 14px #b8923a,
+                0 0 70px rgba(255, 60, 90, .35);
+}
+.tema-yomishunger .moldura img { filter: saturate(1.05) brightness(.95); }
+.tema-yomishunger .moldura:hover img { filter: none; }
+/* grelha de shoji por cima da imagem */
+.tema-yomishunger .moldura::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent calc(33.3% - 1px), rgba(255, 255, 255, .18) 33.3%, transparent calc(33.3% + 1px)),
+        linear-gradient(90deg, transparent calc(66.6% - 1px), rgba(255, 255, 255, .18) 66.6%, transparent calc(66.6% + 1px)),
+        linear-gradient(0deg,  transparent calc(50% - 1px), rgba(255, 255, 255, .18) 50%, transparent calc(50% + 1px));
+}
+.tema-yomishunger .reserva { color: #b8923a; font-family: 'Shippori Mincho', serif; }
+
+.tema-yomishunger .genero { color: #ffb6cb; font-family: 'Shippori Mincho', serif; }
+
+.tema-yomishunger .texto h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 26px rgba(255, 70, 100, .75), 0 2px 0 #6e0f1a;
+}
+/* selo hanko */
+.tema-yomishunger .texto h2::after {
+    content: '腹';
+    display: inline-block;
+    margin-left: 14px;
+    padding: 3px 7px;
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: #fff;
+    background: #c1121f;
+    border-radius: 3px;
+    vertical-align: middle;
+    transform: rotate(5deg);
+    text-shadow: none;
+}
+
+.tema-yomishunger .divisor { color: #ff9ebb; }
+
+.tema-yomishunger .texto p {
+    color: #f6e6ec;
+    background: rgba(10, 6, 24, .62);
+    border-left: 3px solid #c1121f;
+    padding: 18px 22px;
+    backdrop-filter: blur(3px);
+}
+
+/* transição: névoa que escurece até ao rodapé */
+.nevoa {
+    height: 170px;
+    margin-top: -150px;
+    background: linear-gradient(180deg, rgba(5, 7, 11, 0), #05070b);
+}
+
 footer {
     text-align: center;
     padding: 50px 20px;
@@ -129,6 +581,23 @@ footer {
 
 /* ---------- Celular ---------- */
 @media (max-width: 800px) {
-    .jogo, .jogo.direita { flex-direction: column; gap: 35px; padding: 60px 20px; }
+    .conteudo, .conteudo.direita { flex-direction: column; gap: 35px; padding: 80px 20px; }
+    .jogo + .jogo .conteudo { padding-top: 190px; }
     .moldura { width: 100%; }
+
+    .novelo.n1 { left: 70%; }
+    .vapor { display: none; }
+
+    /* Souls Pong: ouro em cima, carne em baixo */
+    .ouro {
+        clip-path: polygon(0 0, 100% 0, 100% 57%, 90% 60%, 78% 56%, 64% 61%, 50% 57%, 36% 62%, 22% 57%, 10% 61%, 0 58%);
+    }
+    .costura { filter: drop-shadow(0 6px 14px rgba(255, 214, 102, .65)); }
+    .tema-soulpong .conteudo .texto { order: -1; }
+    .halo { width: 200px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
 }
